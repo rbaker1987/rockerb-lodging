@@ -245,12 +245,17 @@ const DATA = {
 /* ===== END OF DATA ===== */
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const isNum = s => /^[~$—]/.test(s) || /^\d/.test(s);
+// A short value that starts like a number ("$316", "~$158", "8.6", "3 BR, 8 beds", "—").
+// Long text that happens to start with a digit or $ ("$25 per car per day; ...") is not.
+const isNum = s => String(s).length <= 24 && (/^[~$—]/.test(s) || /^\d/.test(s));
 function table(el, headers, rows) {
-  const head = "<thead><tr>" + headers.map((h, i) => `<th${i && isNum(rows[0].cells ? rows[0].cells[i] : rows[0][i]) ? ' class="num"' : ""}>${esc(h)}</th>`).join("") + "</tr></thead>";
+  const cellsOf = r => r.cells || r;
+  // right-align (and keep on one line) a whole column only when every cell in it is a number
+  const num = headers.map((h, i) => i > 0 && rows.length > 0 && rows.every(r => isNum(cellsOf(r)[i] ?? "")));
+  const head = "<thead><tr>" + headers.map((h, i) => `<th${num[i] ? ' class="num"' : ""}>${esc(h)}</th>`).join("") + "</tr></thead>";
   const body = "<tbody>" + rows.map(r => {
-    const cells = r.cells || r;
-    return `<tr${r.best ? ' class="best"' : ""}>` + cells.map((c, i) => `<td${i && isNum(c) ? ' class="num"' : ""}>${i === 0 && r.best ? "<strong>" + esc(c) + "</strong>" : esc(c)}</td>`).join("") + "</tr>";
+    const cells = cellsOf(r);
+    return `<tr${r.best ? ' class="best"' : ""}>` + cells.map((c, i) => `<td${num[i] ? ' class="num"' : ""}>${i === 0 && r.best ? "<strong>" + esc(c) + "</strong>" : esc(c)}</td>`).join("") + "</tr>";
   }).join("") + "</tbody>";
   document.getElementById(el).innerHTML = head + body;
 }
