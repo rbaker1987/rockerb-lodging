@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Table columns right-align only when every cell is a number, so long rule text no longer widens the page, and an empty table no longer stops the rest of the page from drawing (#2).
+
 ### Added
 
 - PR hand-off rules in `CLAUDE.md`: every PR handed to Ralph is out of draft, up to date with the base branch, passing CI and linked; plus usage pacing early in the week (#4).
