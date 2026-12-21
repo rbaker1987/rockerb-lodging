@@ -4,7 +4,7 @@ Rocker B lodging page (`index.html`): rates and availability.
 
 ## Agents
 
-Use an agent whenever one fits. These are shared agents from the private `rbaker1987/claude-agents` repo; they aren't installed on the PC yet, so until they are, do the step yourself following the same order. Agents can't call other agents, so the main session (or the routine) runs each chain in order. A repo agent in `.claude/agents` with the same name as a shared one would replace it here; this repo has none.
+Use an agent whenever one fits. These are shared agents from the private `rbaker1987/claude-agents` repo; on the PC they're linked in from a local clone of that repo, so pulling it updates them. In cloud sessions and routines, where they aren't installed, do the step yourself following the same order. Agents can't call other agents, so the main session (or the routine) runs each chain in order. A repo agent in `.claude/agents` with the same name as a shared one would replace it here; this repo has none.
 
 | Work                               | Agent(s), in order                                        |
 | ---------------------------------- | --------------------------------------------------------- |
