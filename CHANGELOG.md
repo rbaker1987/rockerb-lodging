@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- `CLAUDE.md` no longer says the shared agents aren't installed on the PC: they are linked in from a local clone, and cloud sessions do each agent's step themselves.
+
 ### Fixed
 
 - Table columns right-align only when every cell is a number, so long rule text no longer widens the page, and an empty table no longer stops the rest of the page from drawing (#2).
