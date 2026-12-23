@@ -4,6 +4,7 @@
 
 ### Changed
 
+- On phones (640 px wide or less), every table shows each row as a card with its column names beside the values, so nothing scrolls sideways, and the source links are easier to tap (#7).
 - `CLAUDE.md` no longer says the shared agents aren't installed on the PC: they are linked in from a local clone, and cloud sessions do each agent's step themselves.
 
 ### Fixed
